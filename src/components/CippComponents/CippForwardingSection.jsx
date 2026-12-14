@@ -3,7 +3,7 @@ import CippFormComponent from "./CippFormComponent";
 import { CippFormCondition } from "./CippFormCondition";
 import { Grid } from "@mui/system";
 import { CippApiResults } from "./CippApiResults";
-import { getCippValidator } from "/src/utils/get-cipp-validator";
+import { getCippValidator } from "../../utils/get-cipp-validator";
 
 const CippForwardingSection = ({ formControl, usersList, contactsList, postRequest, handleSubmit }) => {
 
@@ -15,7 +15,7 @@ const CippForwardingSection = ({ formControl, usersList, contactsList, postReque
     })) || []),
     // Add contacts
     ...(contactsList?.data?.Results?.map((contact) => ({
-      value: contact.mail || contact.emailAddress,
+      value: contact.id || contact.mail || contact.emailAddress,
       label: `${contact.displayName} (${contact.mail || contact.emailAddress}) - Contact`,
     })) || [])
   ];
